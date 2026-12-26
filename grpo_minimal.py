@@ -6,7 +6,8 @@ the start digit. The real training uses TRL, but the maths is the same:
   1. sample G completions per prompt from the current model
   2. score every completion
   3. advantage = (reward - group mean) / group std       <- this replaces PPO's value network
-  4. loss = -min(ratio * A, clip(ratio, 1-eps, 1+eps) * A), averaged over completion tokens
+  4. loss = -min(ratio * A, clip(ratio, 1-eps, 1+eps) * A), averaged over the tokens of
+     each completion, then over completions (as TRL does)
   5. update
 
 Run: python grpo_minimal.py
@@ -83,7 +84,8 @@ def grpo_loss(new_logprobs, old_logprobs, advantages, mask, clip=0.2):
     ratio = torch.exp(new_logprobs - old_logprobs)
     a = advantages.unsqueeze(1)
     per_token = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a)
-    return (per_token * mask).sum() / mask.sum()
+    per_completion = (per_token * mask).sum(dim=1) / mask.sum(dim=1)
+    return per_completion.mean()  # every completion counts the same, long or short
 
 
 def grpo_step(model, optimizer, questions, group_size=8, epochs=2):

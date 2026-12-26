@@ -27,11 +27,11 @@ def test_loss_by_hand():
     # A = +1, ratio 0.5: min(0.5, 0.8) = 0.5   -> loss -0.5
     # A = -2, ratio 1.5: min(-3.0, -2.4) = -3  -> loss  3.0  (no cap when it got worse)
     # A = -2, ratio 0.5: masked out.
-    # Mean over the 3 real tokens: (-1.2 - 0.5 + 3.0) / 3 = 0.43333
+    # Completion 1: (-1.2 - 0.5) / 2 = -0.85. Completion 2: 3.0 / 1. Mean: 2.15 / 2 = 1.075
     new = torch.log(torch.tensor([[1.5, 0.5], [1.5, 0.5]]))
     mask = torch.tensor([[1.0, 1.0], [1.0, 0.0]])
     loss = grpo_loss(new, torch.zeros(2, 2), torch.tensor([1.0, -2.0]), mask)
-    assert loss.item() == pytest.approx(1.3 / 3, abs=1e-5)
+    assert loss.item() == pytest.approx(1.075, abs=1e-5)
 
 
 def test_gradient_is_policy_gradient_when_ratio_is_one():

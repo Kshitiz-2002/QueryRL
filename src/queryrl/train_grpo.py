@@ -54,6 +54,8 @@ def run(config, out, rows):
         gradient_accumulation_steps=config["grad_accum"],
         max_completion_length=config["max_new_tokens"],
         temperature=config["temperature"],
+        loss_type="grpo",  # this TRL version defaults to "dapo"
+        scale_rewards="group",
         beta=config["beta"],
         epsilon=config["epsilon"],
         max_steps=config["max_steps"],
