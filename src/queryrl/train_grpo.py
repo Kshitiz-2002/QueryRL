@@ -64,7 +64,7 @@ def run(config, out, rows):
         warmup_steps=config["warmup_steps"],
         logging_steps=config["logging_steps"],
         save_steps=config["save_steps"],
-        gradient_checkpointing=config["gradient_checkpointing"],
+        activation_checkpointing=False,
         seed=config["seed"],
         report_to="none",
         **precision_flags(),

@@ -15,3 +15,14 @@
 | GRPO after SFT keeps training the same adapter | Merge it and add a new one | One adapter to save and load |
 | No KL term (`beta` 0) | A small `beta` | TRL's default. It saves the memory and time of a reference pass. The learning rate and step count limit the drift |
 | Ordered comparison is strict, including ties | Accept any order among ties | Simpler. A correct query can lose if ties come out in another order |
+| Model: `Qwen/Qwen3-0.6B` | `Qwen/Qwen3.5-0.8B`, the first choice | See below |
+| Train on the laptop's RTX 5060 (8 GB) | Wait for Kaggle | Kaggle has no login on this machine, and the smoke test shows that everything fits here. The 20-hour cap still applies |
+| `loss_type="grpo"` set by hand | TRL's default | TRL 1.20 uses the DAPO loss by default, even in `GRPOTrainer` |
+| Micro-batch 2 with 16 accumulation steps for GRPO | 4 and 8 | Same batch of 32 completions, but 11.5 s per step, not 19 s, because it stays inside GPU memory |
+| `USE_HUB_KERNELS=NO` | Default | TRL otherwise downloads unpinned compute kernels while training, and they fail without triton |
+
+## Why not Qwen3.5-0.8B
+
+It loads and generates with the pinned versions, and its licence is fine (Apache 2.0, the same as Qwen3-0.6B). The problem is speed. Its linear-attention layers need `flash-linear-attention` and triton, and triton has no Windows build. The slow reference code took 43.6 s for the first GRPO step and used 7.8 of 8 GB. Qwen3-0.6B needs about 11.5 s per step. Two GRPO systems with two seeds each would have used about 12 of the 20 hours before any tuning.
+
+On Kaggle (Linux) triton does install, so the first choice may work there. That was not measured.

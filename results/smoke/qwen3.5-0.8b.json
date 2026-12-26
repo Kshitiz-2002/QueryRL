@@ -1,0 +1,18 @@
+{
+  "label": "SMOKE TEST, not a result",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "note": "stopped after the first GRPO step; SFT peak and GRPO step time are what the plan needed",
+  "base_eval": {
+    "seconds_per_question": 1.07
+  },
+  "sft": {
+    "seconds": 23.7,
+    "peak_gb": 6.15
+  },
+  "sft_eval": {
+    "seconds_per_question": 0.296
+  },
+  "grpo_first_step_seconds": 43.6,
+  "gpu_memory_in_use_gb": 7.8
+}

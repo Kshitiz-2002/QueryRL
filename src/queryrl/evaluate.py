@@ -16,7 +16,7 @@ from .reward import score
 from .sql_exec import is_correct
 
 RESULTS = Path("results")
-DEFAULT_MODEL = "Qwen/Qwen3.5-0.8B"
+DEFAULT_MODEL = "Qwen/Qwen3-0.6B"
 
 
 def score_output(row, output):

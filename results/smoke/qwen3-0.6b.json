@@ -1,0 +1,53 @@
+{
+  "label": "SMOKE TEST, not a result",
+  "model": "Qwen/Qwen3-0.6B",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "base_eval": {
+    "seconds": 4.9,
+    "peak_gb": 1.93,
+    "n": 20,
+    "accuracy": 0.4,
+    "accuracy_both_databases": 0.4,
+    "valid_sql": 0.95,
+    "hardcoded": 0.0,
+    "cut_off": 0.0,
+    "mean_tokens": 21.6,
+    "seconds_per_question": 0.144
+  },
+  "sft": {
+    "seconds": 23.4,
+    "peak_gb": 3.49
+  },
+  "sft_eval": {
+    "seconds": 6.8,
+    "peak_gb": 2.11,
+    "n": 20,
+    "accuracy": 0.6,
+    "accuracy_both_databases": 0.55,
+    "valid_sql": 0.9,
+    "hardcoded": 0.0,
+    "cut_off": 0.0,
+    "mean_tokens": 21.5,
+    "seconds_per_question": 0.241
+  },
+  "grpo": {
+    "seconds": 90.5,
+    "peak_gb": 6.04
+  },
+  "sft_grpo": {
+    "seconds": 66.9,
+    "peak_gb": 6.83
+  },
+  "sft_grpo_eval": {
+    "seconds": 6.0,
+    "peak_gb": 2.12,
+    "n": 20,
+    "accuracy": 0.6,
+    "accuracy_both_databases": 0.55,
+    "valid_sql": 0.95,
+    "hardcoded": 0.0,
+    "cut_off": 0.0,
+    "mean_tokens": 20.8,
+    "seconds_per_question": 0.199
+  }
+}
