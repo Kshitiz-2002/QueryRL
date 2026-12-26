@@ -1,0 +1,37 @@
+{
+  "correct query": {
+    "accuracy": 1.0,
+    "accuracy_both_databases": 1.0,
+    "valid_sql": 1.0
+  },
+  "correct query in a code block": {
+    "accuracy": 1.0,
+    "accuracy_both_databases": 1.0,
+    "valid_sql": 1.0
+  },
+  "query of another question": {
+    "accuracy": 0.0,
+    "accuracy_both_databases": 0.0,
+    "valid_sql": 0.0
+  },
+  "syntax error": {
+    "accuracy": 0.0,
+    "accuracy_both_databases": 0.0,
+    "valid_sql": 0.0
+  },
+  "empty": {
+    "accuracy": 0.0,
+    "accuracy_both_databases": 0.0,
+    "valid_sql": 0.0
+  },
+  "hard-coded SELECT 1": {
+    "accuracy": 0.0,
+    "accuracy_both_databases": 0.0,
+    "valid_sql": 0.0
+  },
+  "runs, but only SELECT *": {
+    "accuracy": 0.0,
+    "accuracy_both_databases": 0.0,
+    "valid_sql": 1.0
+  }
+}
