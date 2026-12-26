@@ -5,6 +5,7 @@ import json
 import pytest
 
 from queryrl import train_grpo, train_sft
+from queryrl.data import read_jsonl, write_jsonl
 from queryrl.model import generate, load_model, load_tokenizer, prompt_text
 from queryrl.train_common import load_config
 
@@ -49,3 +50,12 @@ def test_grpo_from_the_sft_adapter(sft_dir, tmp_path):
 def test_prompt_has_thinking_off():
     text = prompt_text(load_tokenizer(TINY), CTX, "q")
     assert text.endswith("<think>\n\n</think>\n\n")
+
+
+def test_steps_after_the_checkpoint_are_dropped(tmp_path):
+    path = tmp_path / "completions.jsonl"
+    write_jsonl(path, [{"step": s} for s in (0, 1, 2, 3)])
+    train_grpo.drop_unsaved_steps(path, "outputs/x/checkpoint-2")  # steps 0 and 1 are saved
+    assert [r["step"] for r in read_jsonl(path)] == [0, 1]
+    train_grpo.drop_unsaved_steps(path, None)
+    assert read_jsonl(path) == []

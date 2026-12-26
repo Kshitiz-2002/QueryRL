@@ -9,9 +9,10 @@ import json
 from pathlib import Path
 
 from datasets import Dataset
+from transformers.trainer_utils import get_last_checkpoint
 from trl import GRPOConfig, GRPOTrainer
 
-from .data import load_split
+from .data import load_split, read_jsonl, write_jsonl
 from .model import add_lora, load_model, load_tokenizer, prompt_text
 from .reward import score
 from .train_common import Monitor, load_config, precision_flags, train_and_save
@@ -31,9 +32,17 @@ def make_reward(log_path):
     return execution_reward
 
 
+def drop_unsaved_steps(path, checkpoint):
+    """After a crash, forget completions newer than the checkpoint: those steps run again."""
+    if path.exists():
+        step = int(checkpoint.rsplit("-", 1)[1]) if checkpoint else 0
+        write_jsonl(path, [r for r in read_jsonl(path) if r["step"] < step])
+
+
 def run(config, out, rows):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    drop_unsaved_steps(out / "completions.jsonl", get_last_checkpoint(out))
     tokenizer = load_tokenizer(config["model"])
     dataset = Dataset.from_list([
         {
