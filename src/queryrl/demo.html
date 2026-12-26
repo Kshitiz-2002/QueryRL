@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryRL demo</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #1c2430; }
+  h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+  label { display: block; font-weight: 600; margin-top: 1rem; }
+  textarea, input { width: 100%; box-sizing: border-box; font: 14px/1.5 ui-monospace, Consolas, monospace; padding: .6rem; border: 1px solid #aab4c0; border-radius: 6px; }
+  button { margin-top: 1rem; padding: .6rem 1.4rem; border: 0; border-radius: 6px; background: #1f5fbf; color: #fff; font-size: 1rem; cursor: pointer; }
+  button:disabled { background: #7f8ea3; cursor: wait; }
+  #out { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  section { border: 1px solid #d3dae3; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+  section h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  pre { white-space: pre-wrap; background: #f3f5f8; padding: .6rem; border-radius: 4px; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { border: 1px solid #d3dae3; padding: .25rem .6rem; text-align: left; }
+  .error { color: #a32020; }
+</style>
+<h1>QueryRL demo</h1>
+<p>The query runs read-only in a temporary SQLite database. The first answer is slow because the model has to load.</p>
+<form id="form">
+  <label for="context">Table definitions and rows</label>
+  <textarea id="context" rows="7">CREATE TABLE employees (id INT, name TEXT, dept TEXT, salary REAL);
+INSERT INTO employees VALUES (1,'Ana','Sales',52000),(2,'Ben','Sales',48000),(3,'Chen','IT',71000),(4,'Dana','IT',66000);</textarea>
+  <label for="question">Question</label>
+  <input id="question" value="What is the average salary in each department?">
+  <button>Write SQL</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<script>
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+  document.getElementById("form").onsubmit = async (event) => {
+    event.preventDefault();
+    const button = document.querySelector("button"), out = document.getElementById("out");
+    button.disabled = true; button.textContent = "Working…"; out.replaceChildren();
+    try {
+      const response = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ context: document.getElementById("context").value, question: document.getElementById("question").value }) });
+      if (!response.ok) throw new Error("The server returned " + response.status);
+      for (const [name, a] of Object.entries(await response.json())) {
+        const box = el("section");
+        box.append(el("h2", name === "base" ? "Base model" : "Trained model"), el("pre", a.sql));
+        if (a.error) box.append(el("p", "Error: " + a.error, "error"));
+        else {
+          const table = el("table"), head = el("tr");
+          a.columns.forEach(c => head.append(el("th", c))); table.append(head);
+          a.rows.forEach(r => { const tr = el("tr"); r.forEach(v => tr.append(el("td", v === null ? "NULL" : v))); table.append(tr); });
+          box.append(table);
+        }
+        out.append(box);
+      }
+    } catch (error) { out.append(el("p", error.message, "error")); }
+    button.disabled = false; button.textContent = "Write SQL";
+  };
+</script>
+</html>
