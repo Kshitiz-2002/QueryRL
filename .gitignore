@@ -1,0 +1,14 @@
+.venv/
+data/
+outputs/
+docs/STUDY_GUIDE.md
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.bin
+*.pt
+.env
+kaggle.json
+kaggle/build/

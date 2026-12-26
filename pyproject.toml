@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queryrl"
+version = "0.1.0"
+description = "Does reinforcement learning with an execution reward help a small model write SQL?"
+requires-python = ">=3.11"
+dependencies = ["pandas", "pyarrow", "huggingface_hub"]
+
+[project.optional-dependencies]
+train = [
+  "transformers==5.27.1",
+  "trl==1.20.0",
+  "peft==0.22.0",
+  "datasets==5.2.0",
+  "accelerate==1.16.0",
+  "matplotlib",
+]
+demo = ["fastapi", "uvicorn"]
+dev = ["pytest", "ruff", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+queryrl = ["demo.html"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B023", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
