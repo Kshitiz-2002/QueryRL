@@ -174,6 +174,10 @@ def _change_statements(context, rng):
             # Ids link tables together, so they are only ever copied, never changed.
             is_id = [bool(c[5]) or c[1].lower().endswith("id") for c in info]
             values = [[r[i + 1] for r in rows] for i in range(len(columns))]
+            # A table's own id stays unique, even if the definition doesn't declare a key.
+            is_key = [all(isinstance(v, int) for v in values[i]) and
+                      (bool(c[5]) or (i == 0 and is_id[i] and len(set(values[i])) == len(rows)))
+                      for i, c in enumerate(info)]
 
             def draw(i):
                 value = rng.choice(values[i])
@@ -184,11 +188,9 @@ def _change_statements(context, rng):
                     if not is_id[i] and rng.random() < 0.3:
                         out.append(f"UPDATE OR IGNORE {t} SET {quote_name(name)}={quote(draw(i))} "
                                    f"WHERE rowid={row[0]};")
-            next_id = max((v for i, c in enumerate(info) if c[5] for v in values[i]
-                           if isinstance(v, int)), default=0)
             for n in range(max(3, len(rows))):
-                new = [next_id + n + 1 if c[5] and isinstance(values[i][0], int) else draw(i)
-                       for i, c in enumerate(info)]
+                new = [max(values[i]) + n + 1 if is_key[i] else draw(i)
+                       for i in range(len(columns))]
                 names = ", ".join(map(quote_name, columns))
                 out.append(f"INSERT OR IGNORE INTO {t} ({names}) VALUES "
                            f"({', '.join(map(quote, new))});")

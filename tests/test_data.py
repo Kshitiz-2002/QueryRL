@@ -1,5 +1,5 @@
 from queryrl.data import drop_repeats, drop_seen, reject_reason, second_context
-from queryrl.sql_exec import is_correct
+from queryrl.sql_exec import execute, is_correct
 
 CTX = ("CREATE TABLE city (id INT, name TEXT, pop INT); "
        "INSERT INTO city VALUES (1,'Rome',3),(2,'Oslo',1),(3,'Lima',10);")
@@ -33,3 +33,9 @@ def test_second_database_catches_a_lucky_query():
     lucky = "SELECT name FROM city WHERE id <> 2"
     assert is_correct(CTX, lucky, row["sql"]) and not is_correct(context2, lucky, row["sql"])
     assert second_context(row) == context2  # deterministic
+
+
+def test_second_database_keeps_ids_unique():
+    context2 = second_context({"id": 1, "context": CTX, "sql": "SELECT MAX(pop) FROM city"})
+    ids = [r[0] for r in execute(context2, "SELECT id FROM city").rows]
+    assert len(ids) == len(set(ids)) >= 6
