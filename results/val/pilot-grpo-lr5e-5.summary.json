@@ -1,0 +1,43 @@
+{
+  "n": 300,
+  "accuracy": 0.6533,
+  "accuracy_both_databases": 0.5633,
+  "valid_sql": 0.9367,
+  "hardcoded": 0.0,
+  "cut_off": 0.0,
+  "mean_tokens": 60.4,
+  "by_type": {
+    "basic SQL": {
+      "n": 148,
+      "accuracy_both_databases": 0.7297
+    },
+    "aggregation": {
+      "n": 72,
+      "accuracy_both_databases": 0.4861
+    },
+    "single join": {
+      "n": 50,
+      "accuracy_both_databases": 0.44
+    },
+    "subqueries": {
+      "n": 17,
+      "accuracy_both_databases": 0.2353
+    },
+    "window functions": {
+      "n": 9,
+      "accuracy_both_databases": 0.0
+    },
+    "set operations": {
+      "n": 2,
+      "accuracy_both_databases": 0.0
+    },
+    "multiple_joins": {
+      "n": 2,
+      "accuracy_both_databases": 0.0
+    }
+  },
+  "seconds_per_question": 0.261,
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": "outputs/pilot-grpo-lr5e-5/adapter",
+  "few_shot": false
+}
