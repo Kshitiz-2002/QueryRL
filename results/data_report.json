@@ -1,0 +1,70 @@
+{
+  "dataset": "gretelai/synthetic_text_to_sql",
+  "revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+  "train_filter": {
+    "input": 100000,
+    "kept": 46012,
+    "1_not_read_only": 10243,
+    "2_does_not_run": 21921,
+    "3_empty_or_null": 14125,
+    "4_trivial_query_matches": 7699
+  },
+  "test_filter": {
+    "input": 5851,
+    "kept": 2737,
+    "1_not_read_only": 613,
+    "2_does_not_run": 1219,
+    "3_empty_or_null": 835,
+    "4_trivial_query_matches": 447
+  },
+  "test_after_removing_train_overlap": 1684,
+  "train_after_removing_repeats": 36620,
+  "splits": {
+    "val": 300,
+    "grpo": 2000,
+    "sft": 8000,
+    "test": 500
+  },
+  "query_types": {
+    "val": {
+      "basic SQL": 148,
+      "aggregation": 72,
+      "single join": 50,
+      "subqueries": 17,
+      "window functions": 9,
+      "set operations": 2,
+      "multiple_joins": 2
+    },
+    "grpo": {
+      "basic SQL": 939,
+      "aggregation": 504,
+      "single join": 296,
+      "subqueries": 129,
+      "window functions": 79,
+      "multiple_joins": 31,
+      "set operations": 22
+    },
+    "sft": {
+      "basic SQL": 3801,
+      "aggregation": 2105,
+      "single join": 1110,
+      "subqueries": 425,
+      "window functions": 338,
+      "multiple_joins": 149,
+      "set operations": 72
+    },
+    "test": {
+      "basic SQL": 241,
+      "aggregation": 136,
+      "single join": 73,
+      "subqueries": 22,
+      "window functions": 18,
+      "multiple_joins": 6,
+      "set operations": 4
+    }
+  },
+  "no_second_database": {
+    "val": 0,
+    "test": 2
+  }
+}
