@@ -1,0 +1,43 @@
+{
+  "n": 300,
+  "accuracy": 0.67,
+  "accuracy_both_databases": 0.5733,
+  "valid_sql": 0.9667,
+  "hardcoded": 0.0,
+  "cut_off": 0.0,
+  "mean_tokens": 97.6,
+  "by_type": {
+    "basic SQL": {
+      "n": 148,
+      "accuracy_both_databases": 0.723
+    },
+    "aggregation": {
+      "n": 72,
+      "accuracy_both_databases": 0.5556
+    },
+    "single join": {
+      "n": 50,
+      "accuracy_both_databases": 0.38
+    },
+    "subqueries": {
+      "n": 17,
+      "accuracy_both_databases": 0.2353
+    },
+    "window functions": {
+      "n": 9,
+      "accuracy_both_databases": 0.0
+    },
+    "set operations": {
+      "n": 2,
+      "accuracy_both_databases": 0.5
+    },
+    "multiple_joins": {
+      "n": 2,
+      "accuracy_both_databases": 0.5
+    }
+  },
+  "seconds_per_question": 0.464,
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": "outputs/grpo-s2/adapter",
+  "few_shot": false
+}
