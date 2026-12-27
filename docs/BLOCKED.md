@@ -1,5 +1,7 @@
 # Blocked
 
+Nothing is missing from the results: all five systems were trained and tested on the laptop's GPU. Only the Kaggle part of the spec is open.
+
 ## Kaggle is not set up
 
 Checked on 2026-12-26: no `kaggle.json` or token in the home folder, and no Kaggle variables in the environment. Nothing has been sent to Kaggle. The launcher in `kaggle/` is written but has **never been run**, so expect to fix small things on the first try.

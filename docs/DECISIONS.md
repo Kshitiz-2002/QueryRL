@@ -17,8 +17,14 @@
 | Ordered comparison is strict, including ties | Accept any order among ties | Simpler. A correct query can lose if ties come out in another order |
 | Model: `Qwen/Qwen3-0.6B` | `Qwen/Qwen3.5-0.8B`, the first choice | See below |
 | Train on the laptop's RTX 5060 (8 GB) | Wait for Kaggle | Kaggle has no login on this machine, and the smoke test shows that everything fits here. The 20-hour cap still applies |
+| SFT learning rate 2e-4 | 5e-5 | 65.7% against 62.3% on validation |
+| GRPO learning rate 5e-5 for both starting points | 5e-6 and 2e-5 | Validation after 100 steps from base: 43.7%, 45.7% and **56.3%**. After SFT: 67.0%, 67.3% and 67.7%, which is too close to separate, so I used the same rate |
+| GRPO for 300 steps, 3 seeds | Longer runs, fewer seeds | Fits the 20-hour cap, and shows how much seeds differ. Each run sees 1,200 of the 2,000 GRPO questions |
+| No length penalty in the reward | Penalise long answers | One seed began to explain its queries at length. That is not a trick: the SQL is real and the accuracy about the same. Changing the reward halfway would have made the runs differ |
+| Activation checkpointing in GRPO, and a cap of 80% of the GPU memory | Neither | Long answers need over 6.2 GB without it and 4.2 GB with it. Past the GPU's size, Windows moves memory to system RAM and a step can take 12 minutes. Added during the runs; the gradients are the same apart from rounding |
+| Failure sample from SFT, seed 0 | Another system or seed | SFT has the highest average. Seed 0 was picked without looking at the seeds' failures |
 | `loss_type="grpo"` set by hand | TRL's default | TRL 1.20 uses the DAPO loss by default, even in `GRPOTrainer` |
-| Micro-batch 2 with 16 accumulation steps for GRPO | 4 and 8 | Same batch of 32 completions, but 11.5 s per step, not 19 s, because it stays inside GPU memory |
+| Micro-batch 2 with 16 accumulation steps for GRPO | 4 and 8 | Same batch of 32 completions, but 11.5 s per step, not 19 s, in the first speed test |
 | `USE_HUB_KERNELS=NO` | Default | TRL otherwise downloads unpinned compute kernels while training, and they fail without triton |
 
 ## Why not Qwen3.5-0.8B
