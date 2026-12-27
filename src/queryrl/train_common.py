@@ -10,7 +10,7 @@ from transformers.trainer_utils import get_last_checkpoint
 
 from .model import pick_dtype
 
-GPU_SHARE = 0.78  # of the GPU's memory; the rest is for the desktop and other apps
+GPU_SHARE = 0.9  # of the GPU memory. 0.78 was too tight for a run with long answers
 
 
 def load_config(path, **overrides):
@@ -43,7 +43,7 @@ def train_and_save(trainer, out, config):
     out = Path(out)
     if torch.cuda.is_available():
         # PyTorch keeps freed memory. Past the GPU's size, Windows moves it to slow system RAM.
-        # With a cap, PyTorch reuses what it has instead. Training itself peaks at 5.9 GB.
+        # With a cap, PyTorch reuses what it has instead. Training itself peaks at about 6 GB.
         torch.cuda.set_per_process_memory_fraction(GPU_SHARE)
     (out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     trainer.train(resume_from_checkpoint=get_last_checkpoint(out))
