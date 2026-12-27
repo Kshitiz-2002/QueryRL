@@ -1,0 +1,43 @@
+{
+  "n": 500,
+  "accuracy": 0.654,
+  "accuracy_both_databases": 0.586,
+  "valid_sql": 0.96,
+  "hardcoded": 0.0,
+  "cut_off": 0.0,
+  "mean_tokens": 27.7,
+  "by_type": {
+    "basic SQL": {
+      "n": 241,
+      "accuracy_both_databases": 0.7635
+    },
+    "aggregation": {
+      "n": 136,
+      "accuracy_both_databases": 0.4926
+    },
+    "single join": {
+      "n": 73,
+      "accuracy_both_databases": 0.4384
+    },
+    "subqueries": {
+      "n": 22,
+      "accuracy_both_databases": 0.2727
+    },
+    "window functions": {
+      "n": 18,
+      "accuracy_both_databases": 0.0556
+    },
+    "multiple_joins": {
+      "n": 6,
+      "accuracy_both_databases": 0.5
+    },
+    "set operations": {
+      "n": 4,
+      "accuracy_both_databases": 0.0
+    }
+  },
+  "seconds_per_question": 0.222,
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": "outputs/sft-s1/adapter",
+  "few_shot": false
+}
