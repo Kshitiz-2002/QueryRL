@@ -73,7 +73,8 @@ def run(config, out, rows):
         warmup_steps=config["warmup_steps"],
         logging_steps=config["logging_steps"],
         save_steps=config["save_steps"],
-        activation_checkpointing=False,
+        activation_checkpointing=True,  # long answers don't fit in 8 GB without it
+        torch_empty_cache_steps=1,
         seed=config["seed"],
         report_to="none",
         **precision_flags(),
